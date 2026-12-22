@@ -11,6 +11,7 @@ import net.runelite.client.util.LinkBrowser;
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
 import java.awt.*;
+import java.awt.datatransfer.StringSelection;
 import java.awt.event.MouseAdapter;
 import java.awt.event.MouseEvent;
 import java.io.File;
@@ -237,7 +238,7 @@ public class KillClipsPanel extends PluginPanel
                     {
                         videosDir.mkdirs();
                     }
-                    LinkBrowser.open(videosDir.getAbsolutePath());
+                    copyFolderPath(label, text, videosDir.getAbsolutePath());
                 }
             }
 
@@ -254,6 +255,27 @@ public class KillClipsPanel extends PluginPanel
             }
         });
         return label;
+    }
+
+    // Plugin Hub plugins may not launch other programs (such as Explorer), so the
+    // "Local clips" link copies the folder path for the user to paste instead.
+    private static void copyFolderPath(JLabel label, String text, String path)
+    {
+        try
+        {
+            Toolkit.getDefaultToolkit().getSystemClipboard()
+                .setContents(new StringSelection(path), null);
+            label.setText("Path copied");
+            label.setToolTipText(path);
+        }
+        catch (Exception ex)
+        {
+            log.warn("Failed to copy clips folder path", ex);
+            label.setText("Copy failed");
+        }
+        Timer reset = new Timer(1500, ev -> label.setText(text));
+        reset.setRepeats(false);
+        reset.start();
     }
 
     private void loadClips()
