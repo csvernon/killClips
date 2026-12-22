@@ -13,9 +13,7 @@ import net.runelite.api.events.*;
 import net.runelite.client.config.ConfigManager;
 import net.runelite.client.eventbus.EventBus;
 import net.runelite.client.plugins.Plugin;
-import net.runelite.client.plugins.PluginDependency;
 import net.runelite.client.plugins.PluginDescriptor;
-import net.runelite.client.plugins.gpu.GpuPlugin;
 import net.runelite.client.ui.ClientToolbar;
 import net.runelite.client.ui.NavigationButton;
 
@@ -28,7 +26,6 @@ import java.awt.image.BufferedImage;
     description = "Automatically captures deaths and kills to local video files with Streamable upload",
     tags = {"kill", "clips", "deaths", "video", "streamable"}
 )
-@PluginDependency(GpuPlugin.class)
 public class KillClipsPlugin extends Plugin
 {
     @Inject private Client client;
